@@ -36,3 +36,14 @@ npm run enrich-places -- --dry-run
 ```
 npm run enrich-places -- --only-missing
 ```
+
+---
+
+There is a drag-and-drop day planner at `/activities/planner` (not yet linked from anywhere). It’s a small React island in `src/lib/planner`, mounted by `src/routes/activities/planner/+page.svelte`, because the drag-and-drop library it’s built on, [Dragology](https://github.com/declarative-dragging/dragology), is React-only.
+
+- `schedule.js` — the rules: travel times, how items push each other around, meals, ranking the suggestions. No rendering; easy to poke at from Node.
+- `meta.js` — how long each place takes and when it’s open. **Mostly mock data** guessed from tags, until places in Sanity have `hours` and `duration` (fields for these are in `placeType.ts` in avaloch-studio).
+- `draggable.jsx` — the timeline and the stack of suggestions, as one Dragology surface.
+- `Map.jsx` — the Leaflet map beside it.
+
+Travel times are estimates from straight-line distance, not real routing.
