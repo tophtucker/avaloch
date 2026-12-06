@@ -7,12 +7,7 @@
 	<title>Rooms • Avaloch (formerly Apple Tree Inn) • Lenox, Mass.</title>
 </svelte:head>
 
-<RenoNotice
-	>We have guest rooms in two buildings: the Lodge (b. 1966), open seasonally; and the Main House
-	(b. 1885), under renovation. For now, you have no choice!</RenoNotice
->
-
-<div class="inner blur">
+<div class="inner">
 	<p>
 		We have two buildings: the historic Main House, including our front desk, lounge, and tavern,
 		where every guest room is unique; and the more basic and standardized Lodge, only open in the
@@ -31,23 +26,23 @@
 
 		<div class="header hide-mobile"></div>
 		<div><a class="cta" href="/rooms/main-house">See rooms</a></div>
-		<div><a class="cta" href="/lodge">See more</a></div>
+		<div><a class="cta" href="/rooms/lodge">See more</a></div>
 
 		<div class="header hide-mobile"></div>
 		<img src="/img/main-house.jpg" alt="Main House" />
 		<img src="/heropics/summer-annex.jpg" alt="Lodge" />
 
 		<div class="header">Status</div>
-		<div>Closed for renovations</div>
-		<div>Open seasonally</div>
+		<div>Reopening soon</div>
+		<div>Open</div>
 
 		<div class="header">Built</div>
 		<div>1885</div>
 		<div>1966</div>
 
 		<div class="header">Rooms</div>
-		<div>13 (all unique)</div>
-		<div>21 (standardized)</div>
+		<div>12 (all unique)</div>
+		<div>20 (standardized)</div>
 
 		<div class="header">Room types</div>
 		<div>King, queen, 2 double, or suite</div>
