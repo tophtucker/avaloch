@@ -10,15 +10,40 @@
 	let { data } = $props();
 	let { mainGallery } = data;
 
-	// 0 at the top of the page, 1 once the frame has scrolled up over the video
+	// 0 at the top of the page, 1 once the frame has scrolled up over the video.
+	// Where the browser supports scroll-driven animations the fade runs in CSS
+	// on the compositor, in step with the scroll; this JS version is only the
+	// fallback, since scroll events lag behind momentum scrolling on mobile.
 	let scrollY = $state(0);
 	let spacer = $state();
 	let spacerHeight = $state(1);
 	const fade = $derived(Math.min(1, Math.max(0, scrollY / spacerHeight)));
+	let cssFade = $state(false);
+	$effect(() => {
+		cssFade = CSS.supports('animation-timeline: scroll()');
+		if (cssFade) return;
+		const onScroll = () => (scrollY = window.scrollY);
+		onScroll();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		return () => window.removeEventListener('scroll', onScroll);
+	});
 
-	// Once the green fully covers the video there's no point decoding it
+	// Once the green fully covers the video, stop decoding it and take the whole
+	// backdrop out of rendering. Otherwise, when a fast scroll outruns painting
+	// of the white frame, the browser shows what's behind it: the video.
 	let video = $state();
-	const covered = $derived(fade >= 1);
+	let covered = $state(false);
+	$effect(() => {
+		if (!spacer) return;
+		const observer = new IntersectionObserver(
+			([entry]) => (covered = !entry.isIntersecting),
+			// Un-hide a little before the spacer comes back, so scrolling up never
+			// reveals an empty green gap where the video should be
+			{ rootMargin: '50% 0px 0px 0px' }
+		);
+		observer.observe(spacer);
+		return () => observer.disconnect();
+	});
 	$effect(() => {
 		if (!video) return;
 		if (covered) video.pause();
@@ -34,8 +59,6 @@
 	}
 </script>
 
-<svelte:window bind:scrollY />
-
 <svelte:head>
 	<title>Avaloch • Lenox, Mass.</title>
 	<meta
@@ -46,7 +69,12 @@
 </svelte:head>
 
 {#snippet hero()}
-	<div class="backdrop" style:--fade={fade} aria-hidden="true">
+	<div
+		class="backdrop"
+		class:covered
+		style:--fade={cssFade ? null : fade}
+		aria-hidden="true"
+	>
 		<video bind:this={video} autoplay muted loop playsinline poster="/heropics/poster.jpg">
 			<source
 				media="(min-width: 1024px)"
@@ -76,7 +104,7 @@
 		<div class="blur"></div>
 		<div class="green"></div>
 	</div>
-	<div class="title-card">
+	<div class="title-card" class:covered>
 		<h1><Avaloch class="title-logo" role="img" aria-label="Avaloch" /></h1>
 		<button class="scroll-down" onclick={scrollToContent} aria-label="Scroll to content">
 			<Icon icon="ChevronDown" size={30} />
@@ -137,6 +165,10 @@
 		position: fixed;
 		inset: 0;
 		z-index: 0;
+	}
+
+	.covered {
+		visibility: hidden;
 	}
 
 	.backdrop > * {
@@ -223,6 +255,31 @@
 	.green {
 		background: var(--green);
 		opacity: var(--fade);
+	}
+
+	@supports (animation-timeline: scroll()) {
+		.blur,
+		.green {
+			animation: linear both;
+			animation-timeline: scroll(root);
+			animation-range: 0 100svh;
+		}
+		.blur {
+			animation-name: fade-in;
+			animation-range: 0 50svh;
+		}
+		.green {
+			animation-name: fade-in;
+		}
+	}
+
+	@keyframes fade-in {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
 	}
 
 	section {
