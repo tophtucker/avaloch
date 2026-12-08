@@ -51,10 +51,13 @@
 	button.bulletins {
 		border: none;
 		text-align: inherit;
+		background: none;
+		color: inherit;
 	}
 	button.bulletins:hover {
 		background: none;
-		color: var(--blue);
+		color: inherit;
+		text-decoration: underline;
 		cursor: pointer;
 	}
 

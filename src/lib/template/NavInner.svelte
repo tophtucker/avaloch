@@ -111,7 +111,7 @@
 	}
 
 	.bulletins {
-		border-left: 3px double black;
+		border-left: 3px double currentColor;
 		padding-left: 1rem;
 		display: flex;
 		flex-direction: column;
