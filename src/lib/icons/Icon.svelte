@@ -9,6 +9,7 @@
 	import Close from './Close.svelte';
 	import External from './External.svelte';
 	import ArrowUp from './ArrowUp.svelte';
+	import ChevronDown from './ChevronDown.svelte';
 
 	let { icon, ...rest } = $props();
 </script>
@@ -33,6 +34,8 @@
 	<External {...rest} />
 {:else if icon === 'ArrowUp'}
 	<ArrowUp {...rest} />
+{:else if icon === 'ChevronDown'}
+	<ChevronDown {...rest} />
 {:else}
 	<div></div>
 {/if}

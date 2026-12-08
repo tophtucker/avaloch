@@ -64,9 +64,16 @@
 			display: none;
 		}
 		div.nav {
-			width: 200px;
+			width: calc(200px + 2rem);
+			padding-left: 2rem;
+			margin-left: -2rem;
 			padding-top: 5rem;
 			flex-shrink: 0;
+			position: sticky;
+			top: 0;
+			align-self: flex-start;
+			max-height: 100vh;
+			overflow-y: auto;
 		}
 	}
 	@media (max-width: 1400px) {

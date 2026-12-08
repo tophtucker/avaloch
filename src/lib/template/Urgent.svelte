@@ -36,7 +36,7 @@
 
 <style>
 	.urgent {
-		background: var(--red);
+		background: var(--gold);
 		color: white;
 		padding: 8px 4px;
 		text-align: center;
@@ -45,5 +45,9 @@
 		align-items: center;
 		justify-content: center;
 		text-wrap: balance;
+		font-variation-settings: 'wght' 800;
+		font-family: var(--hed-font);
+		box-shadow: 0 0 32px rgba(0, 0, 0, 0.35);
+		border-bottom: 1px solid rgba(0, 0, 0, 0.15);
 	}
 </style>

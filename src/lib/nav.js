@@ -2,15 +2,48 @@ export const BOOKING_URL = 'https://avalochinn.ibe.stayntouch.com/';
 export const RESERVATIONS_URL = '#'; // 'https://tables.toasttab.com/restaurants/701827ce-60b2-4de3-a117-eeef40adcbe1/findTime';
 
 export const nav = [
-	{ title: 'Gallery', slug: 'overview/gallery' },
-	{ title: 'Property map', slug: 'overview/map' },
+	{
+		slug: 'overview',
+		title: 'Overview',
+		children: [
+			{ title: 'Property map', slug: 'map' },
+			{ title: 'Gallery', slug: 'gallery' },
+			{ title: 'FAQ', slug: 'faq' }
+		]
+	},
+	{
+		slug: 'rooms',
+		title: 'Rooms',
+		color: 'var(--green)',
+		children: [
+			{ title: 'Main House', slug: 'main-house' },
+			{ title: 'Lodge', slug: 'lodge' },
+			{ title: 'Book a room', url: BOOKING_URL }
+		]
+	},
+	{
+		slug: 'dining',
+		title: 'Dining',
+		color: 'var(--red)',
+		children: [
+			// { title: 'The Ostrich Room', slug: 'ostrich-room' },
+			// { title: 'Café', slug: 'cafe' }
+			// { title: 'Make a reservation', url: RESERVATIONS_URL, disabled: true }
+		]
+	},
+	// {
+	// 	slug: 'music',
+	// 	title: 'Live music',
+	// 	color: 'var(--blue)'
+	// },
 	{
 		slug: 'weddings-events',
 		title: 'Private events'
 	},
 	{
-		title: 'Activities',
 		slug: 'activities',
+		title: 'Activities',
+		color: 'var(--gold)',
 		children: [
 			{ title: 'Amenities', slug: 'amenities' },
 			{ title: 'Tanglewood', slug: 'tanglewood' },
@@ -18,83 +51,20 @@ export const nav = [
 		]
 	},
 	{
-		title: 'About',
 		slug: 'about',
+		title: 'About',
+		footer: true,
 		children: [
-			{ title: 'Renovations', slug: 'renovations' },
+			{ title: 'About us', slug: 'about-us' },
 			{ title: 'History', slug: 'history' },
+			{ title: 'Renovations', slug: 'renovations' },
 			{ title: 'Press', slug: 'press' },
 			{ title: 'Newsletter', slug: 'newsletter' },
 			{ title: 'Policies', slug: 'policies' }
+			// { title: 'Jobs', slug: 'jobs' }
 		]
 	}
 ];
-
-// TODO — restore deeper nav when relaunching post-renovations
-// const _nav = [
-// 	{
-// 		slug: 'overview',
-// 		title: 'Overview',
-// 		children: [
-// 			{ title: 'Property map', slug: 'map' },
-// 			{ title: 'Gallery', slug: 'gallery' },
-// 			{ title: 'FAQ', slug: 'faq' }
-// 		]
-// 	},
-// 	{
-// 		slug: 'rooms',
-// 		title: 'Rooms',
-// 		color: 'var(--green)',
-// 		children: [
-// 			{ title: 'Main House', slug: 'main-house' },
-// 			{ title: 'Lodge', slug: 'lodge' },
-// 			{ title: 'Book a room', url: BOOKING_URL, disabled: true }
-// 		]
-// 	},
-// 	{
-// 		slug: 'dining',
-// 		title: 'Dining',
-// 		color: 'var(--red)',
-// 		children: [
-// 			{ title: 'Breakfast', slug: 'breakfast' },
-// 			{ title: 'The Ostrich Room', slug: 'ostrich-room' },
-// 			{ title: 'Make a reservation', url: RESERVATIONS_URL, disabled: true }
-// 		]
-// 	},
-// 	{
-// 		slug: 'music',
-// 		title: 'Live music',
-// 		color: 'var(--blue)'
-// 	},
-// 	{
-// 		slug: 'weddings-events',
-// 		title: 'Private events'
-// 	},
-// 	{
-// 		slug: 'activities',
-// 		title: 'Activities',
-// 		color: 'var(--gold)',
-// 		children: [
-// 			{ title: 'Amenities', slug: 'amenities' },
-// 			{ title: 'Tanglewood', slug: 'tanglewood' },
-// 			{ title: 'The Berkshires', slug: 'berkshires' }
-// 		]
-// 	},
-// 	{
-// 		slug: 'about',
-// 		title: 'About',
-// 		footer: true,
-// 		children: [
-// 			{ title: 'About us', slug: 'about-us' },
-// 			{ title: 'History', slug: 'history' },
-// 			{ title: 'Renovations', slug: 'renovations' },
-// 			{ title: 'Press', slug: 'press' },
-// 			{ title: 'Newsletter', slug: 'newsletter' },
-// 			{ title: 'Policies', slug: 'policies' },
-// 			{ title: 'Jobs', slug: 'jobs' }
-// 		]
-// 	}
-// ];
 
 export const getCurrentPage = ($page) => {
 	const pages = getNav($page).flatMap((section) => [

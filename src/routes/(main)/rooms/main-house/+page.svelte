@@ -10,7 +10,7 @@
 </svelte:head>
 
 <div class="inner">
-	<h1>Main House (closed for renovations)</h1>
+	<h1>Main House</h1>
 
 	{#each building.rooms as { room_number, room_name, floor, tags, pics, overOstrich }, i (room_name)}
 		<div class="room">

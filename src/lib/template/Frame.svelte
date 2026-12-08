@@ -3,11 +3,10 @@
 	import Header from '$lib/template/Header.svelte';
 	import Footer from '$lib/template/Footer.svelte';
 	import Urgent from '$lib/template/Urgent.svelte';
-	import Tape from '$lib/template/Tape.svelte';
 	import Nav from './Nav.svelte';
 	import { setContext } from 'svelte';
 
-	let { children, data } = $props();
+	let { children, data, hero } = $props();
 
 	let lightbox = $state({ src: null });
 	setContext('lightbox', lightbox);
@@ -31,11 +30,13 @@
 
 <svelte:window on:resize={onResize} />
 
-<Tape />
+<div class:top-strip={hero}>
+	<Urgent bulletins={data.bulletins} />
+</div>
 
-<Urgent bulletins={data.bulletins} />
+{@render hero?.()}
 
-<main>
+<main class:over-hero={hero}>
 	<Nav {toggleNav} {mobileNav} {data} />
 
 	<div class="frame">
@@ -73,11 +74,25 @@
 		justify-content: center;
 		padding: 2rem;
 		gap: 2rem;
-		overflow: hidden; /* TODO: remove after renovation */
+		background: var(--green);
+		color: white;
+	}
+	main.over-hero {
+		position: relative;
+		z-index: 2;
+		background: none;
+	}
+	.top-strip {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 1;
 	}
 	.page {
 		position: relative;
 	}
+
 	.top {
 		border-top: 1px solid var(--black);
 	}
@@ -97,6 +112,9 @@
 		grid-template-rows: 20px 3px 1fr 3px 20px;
 		max-width: 1200px;
 		width: 100%;
+		background: white;
+		color: var(--black);
+		box-shadow: 0 0 32px rgba(0, 0, 0, 0.35);
 	}
 
 	@media (max-width: 1000px) {

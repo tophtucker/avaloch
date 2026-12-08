@@ -14,12 +14,12 @@
 	/>
 </svelte:head>
 
-<RenoNotice
-	>There is no restaurant onsite during renovations. Guests staying at the Lodge can purchase
-	breakfast boxes.</RenoNotice
->
+<div class="inner">
+	<p>
+		While wrapping up renovations, we have breakfast boxes available for purchase. The Ostrich Room
+		and Café are not open yet.
+	</p>
 
-<div class="inner blur">
 	<div class="comparison-table">
 		<div class="header hide-mobile"></div>
 
@@ -55,9 +55,9 @@
 		<div>Guests and public</div>
 		<div>Guests and public</div>
 
-		<div class="header">Hours</div>
+		<!-- <div class="header">Hours</div>
 		<div>TBD</div>
-		<div>TBD</div>
+		<div>TBD</div> -->
 
 		<div class="header">Location</div>
 		<div>Main House</div>

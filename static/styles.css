@@ -5,11 +5,6 @@
 }
 
 body {
-	margin: 0;
-	-webkit-text-size-adjust: 100%;
-	font-size: 18px;
-	line-height: 1.2;
-	font-family: var(--body-font);
 	--red: #750f29;
 	--green: #204638;
 	--gold: #c29b58;
@@ -19,7 +14,13 @@ body {
 	--gutter: 6rem;
 	--hed-font: 'Align Web', watkins;
 	--body-font: 'Brunel', 'Times New Roman', Times, serif;
+	margin: 0;
+	-webkit-text-size-adjust: 100%;
+	font-size: 18px;
+	line-height: 1.2;
+	font-family: var(--body-font);
 	color: var(--black);
+	background: var(--green);
 }
 
 img {

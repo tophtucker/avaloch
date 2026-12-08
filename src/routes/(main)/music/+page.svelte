@@ -133,7 +133,7 @@
 {/snippet}
 
 <RenoNotice
-	>There’s no Ostrich Room music during renovations. We may do some lawn shows; stay tuned!</RenoNotice
+	>Ostrich Room music will return this summer.</RenoNotice
 >
 
 <div class="inner blur">

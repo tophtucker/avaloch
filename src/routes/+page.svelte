@@ -1,24 +1,40 @@
 <script>
-	import { setContext } from 'svelte';
+	import Frame from '$lib/template/Frame.svelte';
 	import Map from '$lib/components/Map.svelte';
 	import NewsletterSubscribe from '$lib/components/NewsletterSubscribe.svelte';
-	import WeekHoursMulti from '$lib/components/WeekHoursMulti.svelte';
+	import HR from '$lib/components/HR.svelte';
 	import Avaloch from '$lib/icons/Avaloch.svelte';
-	import Tape from '$lib/template/Tape.svelte';
-	import PentathingOrnate from '$lib/icons/PentathingOrnate.svelte';
-	import Asterisk from '$lib/icons/Asterisk.svelte';
-	import Lightbox from '$lib/lightbox/Lightbox.svelte';
-	import { BOOKING_URL } from '$lib/nav.js';
+	import Icon from '$lib/icons/Icon.svelte';
 	import Gallery from './lodge/Gallery.svelte';
-	import NoMinimum from './lodge/NoMinimum.svelte';
-	import Rule from './lodge/Rule.svelte';
-
-	let lightbox = $state({ src: null });
-	setContext('lightbox', lightbox);
 
 	let { data } = $props();
 	let { mainGallery } = data;
+
+	// 0 at the top of the page, 1 once the frame has scrolled up over the video
+	let scrollY = $state(0);
+	let spacer = $state();
+	let spacerHeight = $state(1);
+	const fade = $derived(Math.min(1, Math.max(0, scrollY / spacerHeight)));
+
+	// Once the green fully covers the video there's no point decoding it
+	let video = $state();
+	const covered = $derived(fade >= 1);
+	$effect(() => {
+		if (!video) return;
+		if (covered) video.pause();
+		else video.play().catch(() => {});
+	});
+
+	function scrollToContent() {
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		window.scrollTo({
+			top: spacer.getBoundingClientRect().bottom + window.scrollY,
+			behavior: reduceMotion ? 'auto' : 'smooth'
+		});
+	}
 </script>
+
+<svelte:window bind:scrollY />
 
 <svelte:head>
 	<title>Avaloch • Lenox, Mass.</title>
@@ -29,13 +45,9 @@
 	<link rel="canonical" href="https://avalochinn.com/" />
 </svelte:head>
 
-<Tape />
-
-<Rule />
-
-<header>
-	<div class="hero-img-wrap">
-		<video autoplay muted loop playsinline poster="/heropics/poster.jpg">
+{#snippet hero()}
+	<div class="backdrop" style:--fade={fade} aria-hidden="true">
+		<video bind:this={video} autoplay muted loop playsinline poster="/heropics/poster.jpg">
 			<source
 				media="(min-width: 1024px)"
 				src="https://cdn.avaloch.co/hero_1080p.webm"
@@ -49,7 +61,7 @@
 			<source src="https://cdn.avaloch.co/hero_720p.webm" type="video/webm" />
 			<source src="https://cdn.avaloch.co/hero_720p.mp4" type="video/mp4" />
 		</video>
-		<svg class="noise-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+		<svg class="noise-svg" xmlns="http://www.w3.org/2000/svg">
 			<filter id="noise-filter">
 				<feTurbulence
 					type="fractalNoise"
@@ -60,222 +72,129 @@
 			</filter>
 			<rect width="100%" height="100%" filter="url(#noise-filter)" />
 		</svg>
-		<div class="grain-overlay" aria-hidden="true"></div>
+		<div class="grain-overlay"></div>
+		<div class="blur"></div>
+		<div class="green"></div>
 	</div>
-	<div class="wordmark">
-		<Avaloch class="avaloch-lodge" />
+	<div class="title-card">
+		<h1><Avaloch class="title-logo" role="img" aria-label="Avaloch" /></h1>
+		<button class="scroll-down" onclick={scrollToContent} aria-label="Scroll to content">
+			<Icon icon="ChevronDown" size={30} />
+		</button>
 	</div>
-</header>
+	<div class="spacer" bind:this={spacer} bind:clientHeight={spacerHeight}></div>
+{/snippet}
 
-<Rule />
+<Frame {data} {hero}>
+	<div class="inner">
+		<section class="intro">
+			<p class="lede">
+				<span class="inalign">Avaloch</span> is the only lodging within walking distance to Tanglewood
+				(nine minutes). We’re perched on a big hill with two buildings and a pool spread across twenty
+				acres. The Main House has our historic quaint guest rooms and newly renovated common spaces.
+				The Lodge has twenty more basic rooms.
+			</p>
+		</section>
 
-<section class="first">
-	<p>is the only lodging within walking distance to Tanglewood<sup>(9 min.)</sup>.</p>
-	<p>Perched on a big hill, it has guest rooms, a beautiful lawn, a fire pit, and great views.</p>
+		<Gallery images={mainGallery} />
 
-	<div style="display: flex; justify-content: flex-start; align-items: center; gap: 2rem;">
-		<a class="cta" href={BOOKING_URL}>Book now</a>
-		<NoMinimum class="nomin" />
+		<HR />
+
+		<section>
+			<Map />
+			<div class="notice">Activity guides</div>
+			<p>
+				<a href="/activities/tanglewood">Tanglewood</a> •
+				<a href="/activities/berkshires">The Berkshires</a>
+			</p>
+		</section>
+
+		<HR />
+
+		<section class="coming-soon">
+			<div>
+				<div class="notice">Coming soon</div>
+				<p>
+					We are finishing our <a href="/about/renovations">renovations</a>. The
+					<span class="inalign">Main House</span>
+					will reopen first, followed by the <span class="inalign">Ostrich Room</span>, followed by
+					the new <span class="inalign">Café</span>. We don’t know the dates yet.
+				</p>
+				<p>Subscribe to our newsletter for updates.</p>
+				<NewsletterSubscribe />
+			</div>
+			<img
+				src="/reno/hill.jpg"
+				alt="Construction underway on the main house"
+				style="border: 3px double currentColor"
+			/>
+		</section>
 	</div>
-</section>
-
-<Rule />
-
-<Gallery images={mainGallery} />
-
-<Rule />
-
-<section class="flex" style="align-items: stretch">
-	<div>
-		<div>10 Richmond Mountain Road<br />Lenox, Massachusetts 01240</div>
-		<a href="mailto:frontdesk@avalochinn.com" target="_blank">frontdesk@avalochinn.com</a>
-		<div>(413) 637-1910</div>
-		<a href="https://www.instagram.com/avaloch.inn/" target="_blank">@avaloch.inn</a>
-		<div style="margin-top: 1em;">
-			<a href="/activities/amenities" data-sveltekit-reload>Amenities</a> •
-			<a href="/about/policies" data-sveltekit-reload>Policies</a>
-		</div>
-	</div>
-	<PentathingOrnate class="pentathing" />
-</section>
-
-<Rule />
-
-<section>
-	<Map />
-	<div style="margin-top: 1em">
-		<div class="notice">Activity guides</div>
-		<p>
-			<a href="/activities/tanglewood" data-sveltekit-reload>Tanglewood</a> •
-			<a href="/activities/berkshires" data-sveltekit-reload>The Berkshires</a>
-		</p>
-	</div>
-</section>
-
-<Rule />
-
-<section class="coming-soon">
-	<div>
-		<div class="notice">Coming soon</div>
-		<p>
-			The <span class="inalign">Main House</span> and
-			<span class="inalign">Ostrich Room</span> are currently closed for
-			<a href="/about/renovations" data-sveltekit-reload>renovations</a>. Subscribe to our
-			newsletter for updates.
-		</p>
-		<div style="font-size: smaller;">
-			<NewsletterSubscribe />
-		</div>
-	</div>
-	<img
-		src="/reno/hill.jpg"
-		alt="Construction underway on the main house"
-		style="border: 3px double currentColor"
-	/>
-</section>
-
-<section class="footer">
-	<Asterisk style="vertical-align: middle; margin-right: 0.5em;" />Directly across the road from
-	Tanglewood
-</section>
-
-<Lightbox />
+</Frame>
 
 <style>
-	:global(body) {
-		font-size: 2em;
-		background: var(--green);
-		color: rgba(255, 255, 255, 0.85);
-		font-family: 'Align Web';
-		--center-width: 980px;
+	.backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: 0;
 	}
 
-	section {
-		max-width: var(--center-width);
-		margin: 4rem auto;
-	}
-
-	section.first {
-		font-size: 2em;
-	}
-
-	section.flex {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		gap: 1em;
-	}
-
-	section.coming-soon {
-		display: grid;
-		grid-template-columns: 3fr 2fr;
-		gap: 1rem;
-	}
-
-	section.footer {
-		font-size: small;
-		text-align: right;
-		text-transform: uppercase;
-		font-family: 'Align Web';
-		font-variation-settings: 'wght' 800;
-		padding-top: 200px;
-		text-wrap: pretty;
-	}
-
-	header {
-		position: relative;
-	}
-
-	p {
-		max-width: 100%;
-	}
-
-	a {
-		color: inherit;
-	}
-
-	sup {
-		font-size: 20px;
+	.backdrop > * {
 		position: absolute;
-		padding-left: 5px;
-		padding-top: 10px;
+		inset: 0;
+		pointer-events: none;
 	}
 
-	a:hover {
-		color: white;
+	.spacer {
+		height: 100svh;
 	}
 
-	.inalign {
-		font-family: 'Align Web';
-		font-variation-settings: 'wght' 800;
-		text-transform: uppercase;
-		color: white;
-	}
-
-	.notice {
-		border: 3px double currentColor;
-		padding: 0.25rem 0.5rem;
-		font-size: smaller;
-		text-transform: uppercase;
-		display: inline-block;
-		letter-spacing: 2px;
-	}
-
-	.coming-soon .notice {
-		color: var(--green);
-		background: white;
-	}
-
-	.cta {
-		height: auto;
-		padding: 0.2em 0.4em;
-		border-width: 8px;
-		border-color: rgba(30, 30, 30, 0.5);
-		background: inherit;
-		color: inherit;
-	}
-
-	section .cta:hover {
-		background: rgba(70, 154, 123, 0.5);
-		color: black;
-	}
-
-	.banner {
-		font-size: 1.5rem;
-		max-width: var(--center-width);
-		margin: 0 auto;
-		padding: 0.5em 0;
-		text-wrap: pretty;
-	}
-
-	:global(.avaloch-lodge) {
-		height: 180px;
-	}
-
-	.wordmark {
-		position: absolute;
-		top: 0;
+	.title-card {
+		position: fixed;
 		left: 0;
 		right: 0;
 		bottom: 0;
-		color: white;
-		padding: 4rem calc((100vw - var(--center-width)) / 2);
+		z-index: 1;
 		display: flex;
 		flex-direction: column;
-		justify-content: end;
-		align-items: start;
+		align-items: center;
+		gap: 0.5rem;
+		padding-bottom: 1.5rem;
+		color: white;
+		pointer-events: none;
 	}
 
-	.hero-img-wrap {
-		position: relative;
+	.title-card h1 {
+		margin: 0;
 	}
 
-	.hero-img-wrap {
-		aspect-ratio: 2 / 1;
-		overflow: hidden;
+	.title-card :global(.title-logo) {
+		display: block;
+		height: 100px;
+		width: auto;
+		max-width: 80vw;
 	}
 
-	.hero-img-wrap video {
+	.scroll-down {
+		pointer-events: auto;
+		background: none;
+		border: none;
+		color: inherit;
+		padding: 0.5rem 1rem;
+		cursor: pointer;
+		transition: transform 0.2s;
+		opacity: 0.3;
+	}
+
+	.scroll-down:hover {
+		background: none;
+		color: inherit;
+		transform: translateY(3px);
+		border: none;
+		opacity: 1;
+	}
+
+	.backdrop video {
 		display: block;
 		width: 100%;
 		height: 100%;
@@ -284,86 +203,93 @@
 	}
 
 	.noise-svg {
-		position: absolute;
-		inset: 0;
 		width: 100%;
 		height: 100%;
-		pointer-events: none;
 		opacity: 0.25;
-		/*mix-blend-mode: overlay;*/
 	}
 
 	.grain-overlay {
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
 		background: linear-gradient(to bottom, white 20%, var(--green) 100%);
 		filter: contrast(120%) brightness(100%);
 		mix-blend-mode: multiply;
 	}
 
-	:global(.pentathing) {
-		width: 180px;
+	.blur {
+		backdrop-filter: blur(16px);
+		-webkit-backdrop-filter: blur(16px);
+		opacity: min(1, calc(var(--fade) * 2));
 	}
 
-	:global(.nomin) {
-		width: 140px;
+	.green {
+		background: var(--green);
+		opacity: var(--fade);
+	}
+
+	section {
+		margin: 2rem 0;
+	}
+
+	.lede {
+		font-size: 1.75rem;
+		line-height: 1.3;
+		max-width: 100%;
+		text-wrap: pretty;
+	}
+
+	.inalign {
+		font-family: var(--hed-font);
+		font-variation-settings: 'wght' 800;
+		text-transform: uppercase;
+	}
+
+	.cta-row {
+		display: flex;
+		align-items: center;
+		gap: 2rem;
+	}
+
+	.cta-row :global(.nomin) {
+		width: 100px;
+	}
+
+	.notice {
+		border: 3px double currentColor;
+		padding: 0.25rem 0.5rem;
+		margin-top: 1rem;
+		font-family: var(--hed-font);
+		font-size: 14px;
+		font-variation-settings: 'wght' 700;
+		text-transform: uppercase;
+		letter-spacing: 2px;
+		display: inline-block;
+	}
+
+	.coming-soon {
+		display: grid;
+		grid-template-columns: 3fr 2fr;
+		gap: 2rem;
+		align-items: start;
 	}
 
 	@media (max-width: 1100px) {
-		:global(body) {
-			--center-width: 90%;
-			font-size: 1.5em;
-		}
-		:global(.avaloch-lodge) {
-			height: 100px;
-		}
-		sup {
-			font-size: small;
-			position: absolute;
-			padding-top: 0;
-		}
-		:global(.pentathing) {
-			width: 140px;
+		.lede {
+			font-size: 1.4rem;
 		}
 	}
 
 	@media (max-width: 600px) {
-		:global(body) {
-			font-size: 1.2em;
+		.title-card :global(.title-logo) {
+			height: 50px;
 		}
-		:global(.avaloch-lodge) {
-			height: 60px;
+		.lede {
+			font-size: 1.2rem;
 		}
-		:global(.pentathing) {
+		.cta-row :global(.nomin) {
 			width: 80px;
 		}
-		:global(.nomin) {
-			width: 80px;
-		}
-		.hero-img-wrap {
-			aspect-ratio: 3 / 4;
-			overflow: hidden;
-		}
-		.wordmark {
-			padding-top: 2rem;
-			padding-bottom: 2rem;
-		}
-		section {
-			margin: 2rem auto;
-		}
-		section.first {
-			font-size: inherit;
-		}
-		section.coming-soon {
+		.coming-soon {
 			display: flex;
 			flex-direction: column;
-		}
-		.flex {
-			flex-direction: column;
-		}
-		.banner {
-			font-size: 1rem;
 		}
 	}
 </style>

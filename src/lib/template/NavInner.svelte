@@ -40,9 +40,6 @@
 {/snippet}
 
 <nav>
-	<div class="section">
-		<a href="/" data-sveltekit-reload>Home</a>
-	</div>
 	{#each mainNav as n}
 		{@render navSection(n)}
 	{/each}
@@ -114,7 +111,7 @@
 	}
 
 	.bulletins {
-		border-left: 3px double black;
+		border-left: 3px double currentColor;
 		padding-left: 1rem;
 		display: flex;
 		flex-direction: column;
