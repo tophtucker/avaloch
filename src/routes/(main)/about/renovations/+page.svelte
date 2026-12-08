@@ -43,7 +43,7 @@
 		<div>
 			<h3>Can I book a room for the summer?</h3>
 			<p>
-				In the lodge, yes; <a href="/lodge" data-sveltekit-reload>learn more</a>. The main house is
+				In the lodge, yes; <a href="/rooms/lodge">learn more</a>. The main house is
 				still closed for renovations, and we don’t yet know when it will reopen.
 			</p>
 		</div>

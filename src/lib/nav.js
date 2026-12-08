@@ -26,8 +26,8 @@ export const nav = [
 		title: 'Dining',
 		color: 'var(--red)',
 		children: [
-			{ title: 'The Ostrich Room', slug: 'ostrich-room' },
-			{ title: 'Café', slug: 'cafe' }
+			// { title: 'The Ostrich Room', slug: 'ostrich-room' },
+			// { title: 'Café', slug: 'cafe' }
 			// { title: 'Make a reservation', url: RESERVATIONS_URL, disabled: true }
 		]
 	},

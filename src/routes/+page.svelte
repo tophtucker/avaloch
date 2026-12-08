@@ -29,120 +29,124 @@
 	<link rel="canonical" href="https://avalochinn.com/" />
 </svelte:head>
 
-<Tape />
+<div class="homepage">
+	<Tape />
 
-<Rule />
+	<Rule />
 
-<header>
-	<div class="hero-img-wrap">
-		<video autoplay muted loop playsinline poster="/heropics/poster.jpg">
-			<source
-				media="(min-width: 1024px)"
-				src="https://cdn.avaloch.co/hero_1080p.webm"
-				type="video/webm"
-			/>
-			<source
-				media="(min-width: 1024px)"
-				src="https://cdn.avaloch.co/hero_1080p.mp4"
-				type="video/mp4"
-			/>
-			<source src="https://cdn.avaloch.co/hero_720p.webm" type="video/webm" />
-			<source src="https://cdn.avaloch.co/hero_720p.mp4" type="video/mp4" />
-		</video>
-		<svg class="noise-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-			<filter id="noise-filter">
-				<feTurbulence
-					type="fractalNoise"
-					baseFrequency="0.65"
-					numOctaves="3"
-					stitchTiles="stitch"
+	<header>
+		<div class="hero-img-wrap">
+			<video autoplay muted loop playsinline poster="/heropics/poster.jpg">
+				<source
+					media="(min-width: 1024px)"
+					src="https://cdn.avaloch.co/hero_1080p.webm"
+					type="video/webm"
 				/>
-			</filter>
-			<rect width="100%" height="100%" filter="url(#noise-filter)" />
-		</svg>
-		<div class="grain-overlay" aria-hidden="true"></div>
-	</div>
-	<div class="wordmark">
-		<Avaloch class="avaloch-lodge" />
-	</div>
-</header>
-
-<Rule />
-
-<section class="first">
-	<p>is the only lodging within walking distance to Tanglewood<sup>(9 min.)</sup>.</p>
-	<p>Perched on a big hill, it has guest rooms, a beautiful lawn, a fire pit, and great views.</p>
-
-	<div style="display: flex; justify-content: flex-start; align-items: center; gap: 2rem;">
-		<a class="cta" href={BOOKING_URL}>Book now</a>
-		<NoMinimum class="nomin" />
-	</div>
-</section>
-
-<Rule />
-
-<Gallery images={mainGallery} />
-
-<Rule />
-
-<section class="flex" style="align-items: stretch">
-	<div>
-		<div>10 Richmond Mountain Road<br />Lenox, Massachusetts 01240</div>
-		<a href="mailto:frontdesk@avalochinn.com" target="_blank">frontdesk@avalochinn.com</a>
-		<div>(413) 637-1910</div>
-		<a href="https://www.instagram.com/avaloch.inn/" target="_blank">@avaloch.inn</a>
-		<div style="margin-top: 1em;">
-			<a href="/activities/amenities" data-sveltekit-reload>Amenities</a> •
-			<a href="/about/policies" data-sveltekit-reload>Policies</a>
+				<source
+					media="(min-width: 1024px)"
+					src="https://cdn.avaloch.co/hero_1080p.mp4"
+					type="video/mp4"
+				/>
+				<source src="https://cdn.avaloch.co/hero_720p.webm" type="video/webm" />
+				<source src="https://cdn.avaloch.co/hero_720p.mp4" type="video/mp4" />
+			</video>
+			<svg class="noise-svg" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+				<filter id="noise-filter">
+					<feTurbulence
+						type="fractalNoise"
+						baseFrequency="0.65"
+						numOctaves="3"
+						stitchTiles="stitch"
+					/>
+				</filter>
+				<rect width="100%" height="100%" filter="url(#noise-filter)" />
+			</svg>
+			<div class="grain-overlay" aria-hidden="true"></div>
 		</div>
-	</div>
-	<PentathingOrnate class="pentathing" />
-</section>
-
-<Rule />
-
-<section>
-	<Map />
-	<div style="margin-top: 1em">
-		<div class="notice">Activity guides</div>
-		<p>
-			<a href="/activities/tanglewood" data-sveltekit-reload>Tanglewood</a> •
-			<a href="/activities/berkshires" data-sveltekit-reload>The Berkshires</a>
-		</p>
-	</div>
-</section>
-
-<Rule />
-
-<section class="coming-soon">
-	<div>
-		<div class="notice">Coming soon</div>
-		<p>
-			The <span class="inalign">Main House</span> and
-			<span class="inalign">Ostrich Room</span> are currently closed for
-			<a href="/about/renovations" data-sveltekit-reload>renovations</a>. Subscribe to our
-			newsletter for updates.
-		</p>
-		<div style="font-size: smaller;">
-			<NewsletterSubscribe />
+		<div class="wordmark">
+			<Avaloch class="avaloch-lodge" />
 		</div>
-	</div>
-	<img
-		src="/reno/hill.jpg"
-		alt="Construction underway on the main house"
-		style="border: 3px double currentColor"
-	/>
-</section>
+	</header>
 
-<section class="footer">
-	<Asterisk style="vertical-align: middle; margin-right: 0.5em;" />Directly across the road from
-	Tanglewood
-</section>
+	<Rule />
 
-<Lightbox />
+	<section class="first">
+		<p>is the only lodging within walking distance to Tanglewood<sup>(9 min.)</sup>.</p>
+		<p>Perched on a big hill, it has guest rooms, a beautiful lawn, a fire pit, and great views.</p>
+
+		<div style="display: flex; justify-content: flex-start; align-items: center; gap: 2rem;">
+			<a class="cta" href={BOOKING_URL}>Book now</a>
+			<NoMinimum class="nomin" />
+		</div>
+	</section>
+
+	<Rule />
+
+	<Gallery images={mainGallery} />
+
+	<Rule />
+
+	<section class="flex" style="align-items: stretch">
+		<div>
+			<div>10 Richmond Mountain Road<br />Lenox, Massachusetts 01240</div>
+			<a href="mailto:frontdesk@avalochinn.com" target="_blank">frontdesk@avalochinn.com</a>
+			<div>(413) 637-1910</div>
+			<a href="https://www.instagram.com/avaloch.inn/" target="_blank">@avaloch.inn</a>
+			<div style="margin-top: 1em;">
+				<a href="/activities/amenities">Amenities</a> •
+				<a href="/about/policies">Policies</a>
+			</div>
+		</div>
+		<PentathingOrnate class="pentathing" />
+	</section>
+
+	<Rule />
+
+	<section>
+		<Map />
+		<div style="margin-top: 1em">
+			<div class="notice">Activity guides</div>
+			<p>
+				<a href="/activities/tanglewood">Tanglewood</a> •
+				<a href="/activities/berkshires">The Berkshires</a>
+			</p>
+		</div>
+	</section>
+
+	<Rule />
+
+	<section class="coming-soon">
+		<div>
+			<div class="notice">Coming soon</div>
+			<p>
+				The <span class="inalign">Main House</span> and
+				<span class="inalign">Ostrich Room</span> are currently closed for
+				<a href="/about/renovations">renovations</a>. Subscribe to our newsletter for updates.
+			</p>
+			<div style="font-size: smaller;">
+				<NewsletterSubscribe />
+			</div>
+		</div>
+		<img
+			src="/reno/hill.jpg"
+			alt="Construction underway on the main house"
+			style="border: 3px double currentColor"
+		/>
+	</section>
+
+	<section class="footer">
+		<Asterisk style="vertical-align: middle; margin-right: 0.5em;" />Directly across the road from
+		Tanglewood
+	</section>
+
+	<Lightbox />
+</div>
 
 <style>
-	:global(body) {
+	/* Page-level styles live on this wrapper rather than :global(body): SvelteKit never
+	   unloads route CSS, so global rules would leak to other pages after a prefetch. */
+	.homepage {
+		display: flow-root;
 		font-size: 2em;
 		background: var(--green);
 		color: rgba(255, 255, 255, 0.85);
@@ -248,7 +252,7 @@
 		text-wrap: pretty;
 	}
 
-	:global(.avaloch-lodge) {
+	.homepage :global(.avaloch-lodge) {
 		height: 180px;
 	}
 
@@ -302,20 +306,20 @@
 		mix-blend-mode: multiply;
 	}
 
-	:global(.pentathing) {
+	.homepage :global(.pentathing) {
 		width: 180px;
 	}
 
-	:global(.nomin) {
+	.homepage :global(.nomin) {
 		width: 140px;
 	}
 
 	@media (max-width: 1100px) {
-		:global(body) {
+		.homepage {
 			--center-width: 90%;
 			font-size: 1.5em;
 		}
-		:global(.avaloch-lodge) {
+		.homepage :global(.avaloch-lodge) {
 			height: 100px;
 		}
 		sup {
@@ -323,22 +327,22 @@
 			position: absolute;
 			padding-top: 0;
 		}
-		:global(.pentathing) {
+		.homepage :global(.pentathing) {
 			width: 140px;
 		}
 	}
 
 	@media (max-width: 600px) {
-		:global(body) {
+		.homepage {
 			font-size: 1.2em;
 		}
-		:global(.avaloch-lodge) {
+		.homepage :global(.avaloch-lodge) {
 			height: 60px;
 		}
-		:global(.pentathing) {
+		.homepage :global(.pentathing) {
 			width: 80px;
 		}
-		:global(.nomin) {
+		.homepage :global(.nomin) {
 			width: 80px;
 		}
 		.hero-img-wrap {

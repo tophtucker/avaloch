@@ -40,9 +40,6 @@
 {/snippet}
 
 <nav>
-	<div class="section">
-		<a href="/" data-sveltekit-reload>Home</a>
-	</div>
 	{#each mainNav as n}
 		{@render navSection(n)}
 	{/each}

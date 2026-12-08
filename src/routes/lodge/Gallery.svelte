@@ -11,7 +11,7 @@
 			style="aspect-ratio: 3 / 2; object-fit: cover; object-position: center;"
 		/>
 	{/each}
-	<a href="/overview/gallery" data-sveltekit-reload class="cta">More</a>
+	<a href="/overview/gallery" class="cta">More</a>
 </div>
 
 <style>

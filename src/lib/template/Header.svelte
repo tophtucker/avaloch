@@ -13,7 +13,7 @@
 		<button class="hamburger" onclick={toggleNav}><Icon icon="Hamburger" /></button>
 		<div class="tagline hide-medium">Lenox, Mass.</div>
 		<div class="inner-header">
-			<a href="/" class="home" style="width: 100%;" data-sveltekit-reload>
+			<a href="/" class="home" style="width: 100%;">
 				<Avaloch class="avaloch" />
 			</a>
 			<div class="tagline show-medium">Lenox, Mass.</div>
