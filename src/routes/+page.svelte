@@ -2,11 +2,10 @@
 	import Frame from '$lib/template/Frame.svelte';
 	import Map from '$lib/components/Map.svelte';
 	import NewsletterSubscribe from '$lib/components/NewsletterSubscribe.svelte';
+	import HR from '$lib/components/HR.svelte';
 	import Avaloch from '$lib/icons/Avaloch.svelte';
 	import Icon from '$lib/icons/Icon.svelte';
-	import { BOOKING_URL } from '$lib/nav.js';
 	import Gallery from './lodge/Gallery.svelte';
-	import NoMinimum from './lodge/NoMinimum.svelte';
 
 	let { data } = $props();
 	let { mainGallery } = data;
@@ -90,21 +89,16 @@
 	<div class="inner">
 		<section class="intro">
 			<p class="lede">
-				<span class="inalign">Avaloch</span> is the only lodging within walking distance to
-				Tanglewood <small>(9 min.)</small>. Perched on a big hill, it has guest rooms, a beautiful
-				lawn, a fire pit, and great views.
+				<span class="inalign">Avaloch</span> is the only lodging within walking distance to Tanglewood
+				(nine minutes). We’re perched on a big hill with two buildings and a pool spread across twenty
+				acres. The Main House has our historic quaint guest rooms and newly renovated common spaces.
+				The Lodge has twenty more basic rooms.
 			</p>
-			<div class="cta-row">
-				<a class="cta" href={BOOKING_URL}>Book now</a>
-				<NoMinimum class="nomin" />
-			</div>
 		</section>
-
-		<hr />
 
 		<Gallery images={mainGallery} />
 
-		<hr />
+		<HR />
 
 		<section>
 			<Map />
@@ -115,16 +109,18 @@
 			</p>
 		</section>
 
-		<hr />
+		<HR />
 
 		<section class="coming-soon">
 			<div>
 				<div class="notice">Coming soon</div>
 				<p>
-					The <span class="inalign">Main House</span> and
-					<span class="inalign">Ostrich Room</span> are currently closed for
-					<a href="/about/renovations">renovations</a>. Subscribe to our newsletter for updates.
+					We are finishing our <a href="/about/renovations">renovations</a>. The
+					<span class="inalign">Main House</span>
+					will reopen first, followed by the <span class="inalign">Ostrich Room</span>, followed by
+					the new <span class="inalign">Café</span>. We don’t know the dates yet.
 				</p>
+				<p>Subscribe to our newsletter for updates.</p>
 				<NewsletterSubscribe />
 			</div>
 			<img
@@ -236,12 +232,8 @@
 	.lede {
 		font-size: 1.75rem;
 		line-height: 1.3;
-		max-width: 32em;
+		max-width: 100%;
 		text-wrap: pretty;
-	}
-
-	.lede small {
-		font-size: 0.6em;
 	}
 
 	.inalign {
@@ -277,13 +269,6 @@
 		grid-template-columns: 3fr 2fr;
 		gap: 2rem;
 		align-items: start;
-	}
-
-	.coming-soon .notice {
-		margin-top: 0;
-		background: var(--green);
-		border-color: var(--green);
-		color: white;
 	}
 
 	@media (max-width: 1100px) {

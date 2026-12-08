@@ -60,8 +60,8 @@ export const nav = [
 			{ title: 'Renovations', slug: 'renovations' },
 			{ title: 'Press', slug: 'press' },
 			{ title: 'Newsletter', slug: 'newsletter' },
-			{ title: 'Policies', slug: 'policies' },
-			{ title: 'Jobs', slug: 'jobs' }
+			{ title: 'Policies', slug: 'policies' }
+			// { title: 'Jobs', slug: 'jobs' }
 		]
 	}
 ];
