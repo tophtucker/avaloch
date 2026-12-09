@@ -3,7 +3,7 @@
 </script>
 
 <svelte:head>
-	<title>About us • Avaloch (formerly Apple Tree Inn) • Lenox, Mass.</title>
+	<title>About • Avaloch (formerly Apple Tree Inn) • Lenox, Mass.</title>
 	<meta
 		name="description"
 		content="Claire took over the Apple Tree Inn in April 2024, realizing a lifelong dream"
@@ -11,7 +11,6 @@
 </svelte:head>
 
 <div class="inner">
-	<h1>About us</h1>
 	<div class="grid-or-flex">
 		<div style="order: 2">
 			<p>Claire took over the hotel in April 2024, realizing a lifelong dream.</p>

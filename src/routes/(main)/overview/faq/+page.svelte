@@ -24,8 +24,9 @@
 			<em>Apple Tree Inn</em>, and in 2026 it returned to <em>Avaloch</em>.
 		</p>
 		<p>
-			We have thirteen unique <a href="/rooms">guest rooms</a> in the historic Main House (closed
-			for renovations), plus twenty-one more basic rooms in the seasonal Lodge (open seasonally).
+			We have twelve unique <a href="/rooms">guest rooms</a> in the historic Main House (wrapping up
+			renovations), plus twenty more basic rooms in the Lodge. The Main House has most of our common
+			spaces; the Lodge has just one common room.
 			<!-- The Main House has the front desk; the lobby; the porch; the quirky “round room”; and
 			our tavern,
 			<a href="/dining/ostrich-room">The Ostrich Room</a>, which is open to the public {data
@@ -111,12 +112,13 @@
 	<h2>What should I bring?</h2>
 	<ul>
 		<li>
-			<strong>A car.</strong> See above. The only things within walking distance are Tanglewood and
-			Kripalu (about 10 minutes each); it’s a 45-minute walk into town. There’s basically no Uber,
-			and the only taxis are more like limousine services you have reserve ahead of time. There’s
-			very little food delivery; the hotel has continental breakfast every morning, but our
+			<strong>A car.</strong> See above. The only businesses within walking distance are Tanglewood
+			and Kripalu (about 10 minutes each); it’s a 45-minute walk into town. There’s basically no
+			Uber, and the only taxis are more like limousine services you have reserve ahead of time.
+			There’s basically no food delivery, either.
+			<!-- the hotel has continental breakfast every morning, but our
 			<a href="/dining/ostrich-room">dinner restaurant</a>
-			is only open {data.ostrichRoom.dayRange}
+			is only open {data.ostrichRoom.dayRange} -->
 		</li>
 		<li>
 			<strong>Hiking gear.</strong> There’s lots of hiking opportunities in the area, of varying difficulties.
@@ -147,14 +149,12 @@
 	<hr />
 	<h2>Is the property accessible?</h2>
 	<p>
-		The downside of being historic is that our buildings are zany. All access, and all guest rooms,
-		require at least some stairs; we have no elevators. As examples (not comprehensive): the Lodge
-		is 12 steps down from the upper parking lot or 12 steps up from the road. Our motto is “Watch
-		your step!” We sometimes have a golf cart available to ferry guests down the hill to Tanglewood;
-		if you’re depending on that, call ahead. <!-- it’s four
-		steps up to the Main House lobby; 21 steps up to the 2nd floor, where guest rooms begin; and 15
-		steeper steps to the 3rd floor. There are random little internal steps, too: one or two down to
-		the round room; two down to the Ostrich Room. -->
+		Our renovations added accessible ramps to the Main House lounge and the Ostrich Room. But the
+		downside of being historic is that our buildings are zany, and all guest rooms require at least
+		some stairs; we have no elevators. In the Main House, it’s 21 steps up to the 2nd floor, where
+		guest rooms begin, and 15 steeper steps to the 3rd floor. The Lodge is 12 steps down from the
+		upper parking lot or 12 steps up from the road. Our motto is “Watch your step!” We have a golf
+		cart to ferry guests down the hill to Tanglewood; if you’re depending on that, call ahead.
 	</p>
 	<hr />
 	<!-- <h2>What do you have for kids?</h2>
@@ -171,12 +171,14 @@
 	<hr /> -->
 	<h2>When will renovations be done?</h2>
 	<p>
-		The Lodge is open. For the Main House, we still really don’t know! We don’t
-		want to over-promise, so we will let you know when we have confidence in our timeline. Subscribe
-		to the <a href="/about/newsletter">newsletter</a>, follow us on
-		<a href="https://instagram.com/avaloch.inn">Instagram</a>, and check the
-		<a href="/">home page</a>
-		and <a href="/weddings-events">events page</a> for updates.
+		The Lodge is open. The Main House is beginning to gradually reopen: first the guest rooms, then
+		the Ostrich Room some time later, then the Café some time after that. The Café is temporarily
+		walled-off from the rest of the common space while we finish construction on it. We can’t give
+		any dates on when that’ll finish. Furthermore, it’ll take time to re-plant and landscape the
+		area around the Main House, and for those plantings to grow in; expect more dirt and less
+		greenery for now! Subscribe to the <a href="/about/newsletter">newsletter</a>
+		and follow us on
+		<a href="https://instagram.com/avaloch.inn">Instagram</a> for updates.
 	</p>
 	<hr />
 	<h2>What’s that on yonder hill?</h2>

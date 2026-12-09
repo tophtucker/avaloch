@@ -55,7 +55,6 @@ export const nav = [
 		title: 'About',
 		footer: true,
 		children: [
-			{ title: 'About us', slug: 'about-us' },
 			{ title: 'History', slug: 'history' },
 			{ title: 'Renovations', slug: 'renovations' },
 			{ title: 'Press', slug: 'press' },

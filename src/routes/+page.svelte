@@ -79,12 +79,7 @@
 </svelte:head>
 
 {#snippet hero()}
-	<div
-		class="backdrop"
-		class:covered
-		style:--fade={cssFade ? null : fade}
-		aria-hidden="true"
-	>
+	<div class="backdrop" class:covered style:--fade={cssFade ? null : fade} aria-hidden="true">
 		<video bind:this={video} autoplay muted loop playsinline poster="/heropics/poster.jpg">
 			<source
 				media="(min-width: 1024px)"
@@ -154,9 +149,9 @@
 				<div class="notice">Coming soon</div>
 				<p>
 					We are finishing our <a href="/about/renovations">renovations</a>. The
-					<span class="inalign">Main House</span>
-					will reopen first, followed by the <span class="inalign">Ostrich Room</span>, followed by
-					the new <span class="inalign">Café</span>. We don’t know the dates yet.
+					<span class="inalign">Main House</span> guest rooms will reopen first, followed by the
+					<span class="inalign">Ostrich Room</span>, followed by the new
+					<span class="inalign">Café</span>. We don’t know the dates yet.
 				</p>
 				<p>Subscribe to our newsletter for updates.</p>
 				<NewsletterSubscribe />
