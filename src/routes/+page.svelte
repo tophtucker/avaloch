@@ -46,8 +46,18 @@
 	});
 	$effect(() => {
 		if (!video) return;
-		if (covered) video.pause();
-		else video.play().catch(() => {});
+		if (covered) return video.pause();
+		// iOS refuses autoplay in Low Power Mode (and would show a play button,
+		// hidden in the CSS below); a touch anywhere then counts as permission
+		const play = () => {
+			video.muted = true;
+			video.play().catch(() => {});
+		};
+		play();
+		const events = ['touchend', 'click', 'keydown'];
+		const retry = () => video.paused && play();
+		for (const e of events) window.addEventListener(e, retry, { passive: true });
+		return () => events.forEach((e) => window.removeEventListener(e, retry));
 	});
 
 	function scrollToContent() {
@@ -169,6 +179,17 @@
 
 	.covered {
 		visibility: hidden;
+	}
+
+	/* feTurbulence paints regardless of visibility */
+	.covered .noise-svg {
+		display: none;
+	}
+
+	.backdrop video::-webkit-media-controls,
+	.backdrop video::-webkit-media-controls-start-playback-button {
+		display: none !important;
+		-webkit-appearance: none;
 	}
 
 	.backdrop > * {
