@@ -40,6 +40,7 @@
 	<Nav {toggleNav} {mobileNav} {data} />
 
 	<div class="frame">
+		{#if hero}<div class="underlay"></div>{/if}
 		{@render circle()}
 		<div class="top bottom"></div>
 		{@render circle()}
@@ -115,6 +116,21 @@
 		background: white;
 		color: var(--black);
 		box-shadow: 0 0 32px rgba(0, 0, 0, 0.35);
+	}
+	.over-hero .frame {
+		position: relative;
+		z-index: 0;
+	}
+	/* The frame scrolls over a fixed hero, and during a fast scroll its tiles
+	   can reach the screen before they're painted, showing the hero through.
+	   An empty solid-color box on its own compositor layer needs no painting
+	   (the compositor just fills it), so there's always white behind the frame. */
+	.underlay {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: white;
+		will-change: transform;
 	}
 
 	@media (max-width: 1000px) {
