@@ -155,8 +155,8 @@
 	.ornament {
 		display: block;
 		box-sizing: border-box;
-		width: 100%;
-		height: 100%;
+		width: var(--band);
+		height: var(--band);
 		border: var(--line) solid currentColor;
 	}
 
