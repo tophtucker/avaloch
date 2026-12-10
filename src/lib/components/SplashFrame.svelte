@@ -41,9 +41,9 @@
 		visibility: hidden;
 	}
 
-	/* A frame around the viewport in the style of lodge/Rule.svelte. The bottom
-	   band runs through the vertical middle of the logo: the logo spans rows
-	   3–5, and row 4 (the band) sits exactly at its center.
+	/* A frame around the viewport. The bottom band runs through the vertical 
+	   middle of the logo: the logo spans rows 3–5, and row 4 (the band) sits 
+	   exactly at its center.
 
 	   The frame and the title card are separate layers on the same grid, so the
 	   frame can blend with the video while the logo stays solid. (A fixed element

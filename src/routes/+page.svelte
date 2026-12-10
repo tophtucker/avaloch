@@ -3,8 +3,8 @@
 	import Map from '$lib/components/Map.svelte';
 	import NewsletterSubscribe from '$lib/components/NewsletterSubscribe.svelte';
 	import HR from '$lib/components/HR.svelte';
-	import Gallery from './lodge/Gallery.svelte';
-	import SplashFrame from './SplashFrame.svelte';
+	import GalleryPreview from '$lib/components/GalleryPreview.svelte';
+	import SplashFrame from '$lib/components/SplashFrame.svelte';
 
 	let { data } = $props();
 	let { mainGallery } = data;
@@ -123,7 +123,7 @@
 			</p>
 		</section>
 
-		<Gallery images={mainGallery} />
+		<GalleryPreview images={mainGallery} />
 
 		<HR />
 
@@ -265,16 +265,6 @@
 		text-transform: uppercase;
 	}
 
-	.cta-row {
-		display: flex;
-		align-items: center;
-		gap: 2rem;
-	}
-
-	.cta-row :global(.nomin) {
-		width: 100px;
-	}
-
 	.notice {
 		border: 3px double currentColor;
 		padding: 0.25rem 0.5rem;
@@ -303,9 +293,6 @@
 	@media (max-width: 600px) {
 		.lede {
 			font-size: 1.2rem;
-		}
-		.cta-row :global(.nomin) {
-			width: 80px;
 		}
 		.coming-soon {
 			display: flex;
