@@ -3,9 +3,8 @@
 	import Map from '$lib/components/Map.svelte';
 	import NewsletterSubscribe from '$lib/components/NewsletterSubscribe.svelte';
 	import HR from '$lib/components/HR.svelte';
-	import Avaloch from '$lib/icons/Avaloch.svelte';
-	import Icon from '$lib/icons/Icon.svelte';
 	import Gallery from './lodge/Gallery.svelte';
+	import SplashFrame from './SplashFrame.svelte';
 
 	let { data } = $props();
 	let { mainGallery } = data;
@@ -109,12 +108,7 @@
 		<div class="blur"></div>
 		<div class="green"></div>
 	</div>
-	<div class="title-card" class:covered>
-		<h1><Avaloch class="title-logo" role="img" aria-label="Avaloch" /></h1>
-		<button class="scroll-down" onclick={scrollToContent} aria-label="Scroll to content">
-			<Icon icon="ChevronDown" size={30} />
-		</button>
-	</div>
+	<SplashFrame {covered} fade={cssFade ? null : fade} onscrolldown={scrollToContent} />
 	<div class="spacer" bind:this={spacer} bind:clientHeight={spacerHeight}></div>
 {/snippet}
 
@@ -197,50 +191,6 @@
 		height: 100svh;
 	}
 
-	.title-card {
-		position: fixed;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		z-index: 1;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.5rem;
-		padding-bottom: 1.5rem;
-		color: white;
-		pointer-events: none;
-	}
-
-	.title-card h1 {
-		margin: 0;
-	}
-
-	.title-card :global(.title-logo) {
-		display: block;
-		height: 100px;
-		width: auto;
-		max-width: 80vw;
-	}
-
-	.scroll-down {
-		pointer-events: auto;
-		background: none;
-		border: none;
-		color: inherit;
-		padding: 0.5rem 1rem;
-		cursor: pointer;
-		transition: transform 0.2s;
-		opacity: 0.3;
-	}
-
-	.scroll-down:hover {
-		background: none;
-		color: inherit;
-		transform: translateY(3px);
-		border: none;
-		opacity: 1;
-	}
 
 	.backdrop video {
 		display: block;
@@ -351,9 +301,6 @@
 	}
 
 	@media (max-width: 600px) {
-		.title-card :global(.title-logo) {
-			height: 50px;
-		}
 		.lede {
 			font-size: 1.2rem;
 		}
