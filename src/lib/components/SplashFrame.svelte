@@ -61,11 +61,13 @@
 		--half-logo: calc(var(--logo-height) / 2 - var(--band) / 2);
 		--chevron-row: 38px;
 		/* The bottom band's distance from the window is set by the logo and
-		   chevron below it; the other three sides match it */
+		   chevron below it; the top matches it, and so do the sides until the
+		   window gets narrow enough that they'd crowd the logo */
 		--frame-inset: calc(var(--inset) + var(--chevron-row) + var(--half-logo));
+		--side-inset: min(var(--frame-inset), 8vw);
 		--logo-width: min(
 			calc(var(--logo-height) * 500 / 120),
-			calc(100vw - 2 * var(--frame-inset) - 2 * var(--logo-gap) - 2 * var(--band))
+			calc(100vw - 2 * var(--side-inset) - 2 * var(--logo-gap) - 2 * var(--band))
 		);
 		/* One unit of the logo's 500×120 viewBox, in px. Width-based, so it stays
 		   right when a narrow window squeezes the logo below its full height. */
@@ -82,7 +84,7 @@
 		grid-template-rows:
 			var(--band) 1fr var(--half-logo) var(--band) var(--half-logo)
 			var(--chevron-row);
-		padding: var(--frame-inset) var(--frame-inset) var(--inset);
+		padding: var(--frame-inset) var(--side-inset) var(--inset);
 		color: white;
 		pointer-events: none;
 	}
